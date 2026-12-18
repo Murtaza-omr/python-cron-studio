@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>استوديو Cron ببايثون | Python Cron Studio — المبرمج مرتضى</title>
+<meta name="description" content="محلّل تعابير Cron حقيقي: مواعيد تشغيل فعلية، إحصائيات، كشف تعارض، وتوليد كود بايثون. Real cron expression analyzer by Programmer Mortada.">
+<style>
+:root{--bg:#0b1020;--bg2:#111936;--card:rgba(255,255,255,.06);--card2:rgba(255,255,255,.09);--line:rgba(255,255,255,.14);--txt:#eef2ff;--mut:#a7b2d8;--acc:#ffb020;--acc2:#ff5a3c;--grn:#2ee6a8;--blu:#4cc9ff;--red:#ff4d6d;--rad:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{overflow-x:hidden;padding-bottom:96px;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#2a1e5c 0,transparent 60%),radial-gradient(800px 500px at 0% 110%,#5c2a1e 0,transparent 55%),linear-gradient(160deg,var(--bg),var(--bg2));color:var(--txt);min-height:100vh;padding:14px}
+.wrap{max-width:1180px;margin:auto}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:var(--rad);backdrop-filter:blur(14px);animation:rise .6s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(20px,4vw,30px);display:flex;gap:10px;align-items:center}
+.sub{color:var(--mut);font-size:13px;margin-top:4px}
+.clockico{width:40px;height:40px;flex:none}
+.clockico .hand{transform-origin:20px 20px;animation:spin 12s linear infinite}
+.clockico .hand2{transform-origin:20px 20px;animation:spin 72s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:12px;padding:9px 14px;font-size:14px;transition:transform .15s,background .15s}
+button:hover{transform:translateY(-1px);background:rgba(255,255,255,.15)}
+button:active{transform:scale(.97)}
+.primary{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#1a1005;font-weight:700;border:none}
+.grid{display:grid;gap:12px;margin-top:12px}
+.dash{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:16px;backdrop-filter:blur(14px);animation:rise .6s ease both}
+.kpi{text-align:center}
+.kpi .v{font-size:clamp(18px,3.4vw,27px);font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums;word-break:break-word}
+.kpi .l{color:var(--mut);font-size:12px;margin-top:4px}
+.kpi svg{width:26px;height:26px;margin-bottom:4px}
+.panel h2{font-size:17px;margin-bottom:10px;display:flex;gap:8px;align-items:center}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:5px}
+input,select,textarea{background:rgba(0,0,0,.35);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:11px 12px;font-size:16px;width:100%}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+.barsWrap{display:flex;gap:4px}.barCol{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px}.barCol .bar{flex:none;width:100%}.barCol small{color:var(--mut);font-size:10px}
+input:focus,select:focus{outline:2px solid var(--acc)}
+.mono{font-family:Consolas,Menlo,monospace;direction:ltr;text-align:left}
+.expr{font-size:clamp(18px,4vw,26px);letter-spacing:2px;text-align:center}
+.err{color:var(--red);font-size:13px;margin-top:8px;min-height:18px}
+.ok{color:var(--grn)}
+.desc{font-size:clamp(16px,3vw,21px);font-weight:700;color:var(--blu);text-align:center;padding:6px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.presets button{font-size:12px;padding:7px 10px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.field{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:14px;padding:12px}
+.field b{color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.chip{background:rgba(255,176,32,.16);border:1px solid rgba(255,176,32,.4);border-radius:8px;padding:2px 7px;font-size:11px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:start;font-variant-numeric:tabular-nums}
+th{color:var(--mut)}
+.bars{display:flex;align-items:end;gap:4px;height:130px;padding-top:8px}
+.bar{flex:1;background:linear-gradient(180deg,var(--blu),#2563eb);border-radius:6px 6px 0 0;min-height:3px;transition:height .6s ease;position:relative}
+.bar:hover{background:linear-gradient(180deg,var(--acc),var(--acc2))}
+.bar span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--mut)}
+.heat{display:grid;grid-template-columns:52px repeat(24,1fr);gap:2px;font-size:10px;align-items:center;direction:ltr}
+.heat .cell{height:16px;border-radius:4px;background:rgba(255,255,255,.05);transition:background .4s}
+.heat .dl{color:var(--mut)}
+pre{background:rgba(0,0,0,.45);border:1px solid var(--line);border-radius:14px;padding:14px;overflow:auto;font-size:13px;line-height:1.55;direction:ltr;text-align:left}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#1a1005;font-weight:700;border:none}
+.log{max-height:150px;overflow:auto;font-size:12px;color:var(--mut)}
+.log div{padding:4px 0;border-bottom:1px dashed rgba(255,255,255,.08)}
+.note{color:var(--mut);font-size:12px;line-height:1.7}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:18px}
+#sabBtn{position:fixed;bottom:18px;inset-inline-end:18px;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a7a,#e62117 65%,#a30f08);border:none;box-shadow:0 10px 28px rgba(230,33,23,.5);z-index:50;animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#sabBtn .eye{position:absolute;top:20px;width:13px;height:17px;background:#fff;border-radius:50%;overflow:hidden}
+#sabBtn .eye.l{left:15px}#sabBtn .eye.r{right:15px}
+#sabBtn .pupil{position:absolute;width:6px;height:6px;background:#141414;border-radius:50%;left:3.5px;top:5px}
+#sabPanel{position:fixed;bottom:92px;inset-inline-end:18px;width:min(370px,calc(100vw - 36px));max-height:70vh;display:none;flex-direction:column;background:rgba(16,20,42,.97);border:1px solid var(--line);border-radius:20px;z-index:51;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+#sabPanel.open{display:flex;animation:rise .3s ease both}
+#sabHead{padding:13px 16px;background:linear-gradient(135deg,#e62117,#8f0d06);font-weight:800;display:flex;justify-content:space-between;align-items:center}
+#sabMsgs{padding:12px;overflow:auto;flex:1;font-size:14px;line-height:1.65}
+.msg{margin-bottom:9px;padding:9px 12px;border-radius:14px;max-width:92%}
+.msg.me{background:rgba(255,176,32,.2);margin-inline-start:auto}
+.msg.bot{background:rgba(255,255,255,.08)}
+.quick{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}
+.quick button{font-size:11px;padding:6px 9px}
+#sabForm{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.typing i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mut);margin:0 2px;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+@media(max-width:560px){.heat{grid-template-columns:44px repeat(24,1fr)}.heat .cell{height:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1><svg class="clockico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#ffb020" stroke-width="3"/><line class="hand" x1="20" y1="20" x2="20" y2="9" stroke="#4cc9ff" stroke-width="3" stroke-linecap="round"/><line class="hand2" x1="20" y1="20" x2="28" y2="20" stroke="#ff5a3c" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="20" r="2.6" fill="#fff"/></svg><span data-i="title"></span></h1>
+    <div class="sub" data-i="subtitle"></div>
+  </div>
+  <button id="langBtn">English</button>
+</header>
+
+<section class="grid dash" id="dash" aria-label="dashboard"></section>
+
+<section class="card panel" style="margin-top:12px">
+  <h2>⏰ <span data-i="exprTitle"></span></h2>
+  <div class="row">
+    <div style="flex:2;min-width:240px"><label for="expr" data-i="exprLabel"></label><input id="expr" class="mono expr" value="30 2 * * 1-5" spellcheck="false" autocomplete="off"></div>
+    <div style="flex:1;min-width:190px"><label for="from" data-i="fromLabel"></label><input id="from" type="datetime-local"></div>
+    <div style="width:110px"><label for="count" data-i="countLabel"></label><select id="count"><option>10</option><option selected>20</option><option>50</option><option>100</option></select></div>
+    <button class="primary" id="analyzeBtn" data-i="analyze"></button>
+    <button id="nowBtn" data-i="now"></button>
+  </div>
+  <div class="err" id="err" role="alert" aria-live="polite"></div>
+  <div class="desc" id="desc" aria-live="polite"></div>
+  <div class="presets" id="presets"></div>
+  <p class="note" data-i="syntaxNote" style="margin-top:10px"></p>
+</section>
+
+<section class="card panel" style="margin-top:12px"><h2>🧩 <span data-i="fieldsTitle"></span></h2><div class="fields" id="fields"></div></section>
+
+<div class="grid two">
+  <section class="card panel"><h2>📅 <span data-i="nextTitle"></span></h2>
+    <div style="overflow:auto;max-height:420px"><table><thead><tr><th>#</th><th data-i="when"></th><th data-i="inLabel"></th><th data-i="gapLabel"></th></tr></thead><tbody id="runs"></tbody></table></div>
+    <div class="row" style="margin-top:10px"><button id="csvBtn">CSV</button><button id="jsonBtn">JSON</button><button id="copyBtn" data-i="copyRuns"></button></div>
+  </section>
+  <section class="card panel"><h2>📊 <span data-i="chartTitle"></span></h2><div class="bars" id="bars"></div>
+    <h2 style="margin-top:18px">🔥 <span data-i="heatTitle"></span></h2><div class="heat" id="heat"></div>
+    <p class="note" data-i="heatNote" style="margin-top:8px"></p>
+  </section>
+</div>
+
+<section class="card panel" style="margin-top:12px">
+  <h2>⚔️ <span data-i="overlapTitle"></span></h2>
+  <div class="row">
+    <div style="flex:2;min-width:220px"><label for="expr2" data-i="expr2Label"></label><input id="expr2" class="mono expr" value="0 2 * * *" spellcheck="false"></div>
+    <div style="width:130px"><label for="odays" data-i="daysLabel"></label><select id="odays"><option>7</option><option selected>30</option><option>90</option></select></div>
+    <button class="primary" id="overlapBtn" data-i="checkOverlap"></button>
+  </div>
+  <div id="overlapOut" style="margin-top:12px" aria-live="polite"></div>
+</section>
+
+<section class="card panel" style="margin-top:12px">
+  <h2>🐍 <span data-i="codeTitle"></span></h2>
+  <div class="tabs" id="codeTabs" role="tablist">
+    <button data-tab="aps" class="on">APScheduler</button><button data-tab="croniter">croniter</button><button data-tab="crontab">crontab</button>
+  </div>
+  <pre id="codeOut"></pre>
+  <div class="row" style="margin-top:10px"><button id="copyCode" data-i="copyCode"></button><button id="dlPy" data-i="dlPy"></button></div>
+  <p class="note" data-i="cliNote" style="margin-top:10px"></p>
+</section>
+
+<section class="card panel" style="margin-top:12px"><h2>🧾 <span data-i="logTitle"></span></h2><div class="log" id="log"></div></section>
+
+<footer><b>المبرمج مرتضى / Programmer Mortada</b> · <span data-i="foot"></span></footer>
+</div>
+
+<button id="sabBtn" aria-label="Sabouna AI" aria-expanded="false" aria-controls="sabPanel"><span class="eye l"><span class="pupil"></span></span><span class="eye r"><span class="pupil"></span></span></button>
+<div id="sabPanel" role="dialog" aria-label="Sabouna AI">
+  <div id="sabHead"><span>🔴 صابونة AI</span><button id="sabClose" style="padding:8px 12px" aria-label="Close">✕</button></div>
+  <div id="sabMsgs" aria-live="polite"></div>
+  <div class="quick" id="sabQuick"></div>
+  <form id="sabForm"><input id="sabInput" autocomplete="off" aria-label="Sabouna AI"><button class="primary" type="submit" aria-label="Send">➤</button></form>
+</div>
+
+<script>
+"use strict";
+/*CORE-BEGIN*/
+const MONTHS={JAN:1,FEB:2,MAR:3,APR:4,MAY:5,JUN:6,JUL:7,AUG:8,SEP:9,OCT:10,NOV:11,DEC:12};
+const DOWS={SUN:0,MON:1,TUE:2,WED:3,THU:4,FRI:5,SAT:6};
+const ALIASES={"@yearly":"0 0 1 1 *","@annually":"0 0 1 1 *","@monthly":"0 0 1 * *","@weekly":"0 0 * * 0","@daily":"0 0 * * *","@midnight":"0 0 * * *","@hourly":"0 * * * *"};
+const FIELD_DEFS=[
+ {key:"minute",min:0,max:59,names:null},
+ {key:"hour",min:0,max:23,names:null},
+ {key:"dom",min:1,max:31,names:null},
+ {key:"month",min:1,max:12,names:MONTHS},
+ {key:"dow",min:0,max:7,names:DOWS}];
+function cronError(field,code,detail){const e=new Error(code);e.field=field;e.code=code;e.detail=detail||"";return e;}
+function parseValue(tok,def){
+  const up=tok.toUpperCase();
+  if(def.names&&Object.prototype.hasOwnProperty.call(def.names,up))return def.names[up];
+  if(!/^\d+$/.test(tok))throw cronError(def.key,"badValue",tok);
+  return parseInt(tok,10);
+}
+function parseField(str,def){
+  const values=new Set();let restricted=true;
+  if(str==="*"||str==="?"){restricted=false;for(let v=def.min;v<=def.max;v++)values.add(def.key==="dow"&&v===7?0:v);return{values,restricted};}
+  for(const part of str.split(",")){
+    if(part==="")throw cronError(def.key,"emptyPart",str);
+    let base=part,step=1;
+    if(part.includes("/")){
+      const seg=part.split("/");
+      if(seg.length!==2||!/^\d+$/.test(seg[1]))throw cronError(def.key,"badStep",part);
+      base=seg[0];step=parseInt(seg[1],10);
+      if(step<1)throw cronError(def.key,"badStep",part);
+    }
+    let lo,hi;
+    if(base==="*"||base==="?"){lo=def.min;hi=def.max;}
+    else if(base.includes("-")){
+      const seg=base.split("-");
+      if(seg.length!==2)throw cronError(def.key,"badRange",part);
+      lo=parseValue(seg[0],def);hi=parseValue(seg[1],def);
+      if(lo>hi)throw cronError(def.key,"rangeOrder",part);
+    }else{
+      lo=parseValue(base,def);
+      hi=part.includes("/")?def.max:lo;
+      if(lo<def.min||lo>def.max)throw cronError(def.key,"outOfRange",part+" ("+def.min+"-"+def.max+")");
+    }
+    if(lo<def.min||hi>def.max)throw cronError(def.key,"outOfRange",part+" ("+def.min+"-"+def.max+")");
+    for(let v=lo;v<=hi;v+=step)values.add(def.key==="dow"&&v===7?0:v);
+  }
+  if(values.size===0)throw cronError(def.key,"emptyPart",str);
+  return{values,restricted};
+}
+function parseCron(expr){
+  if(typeof expr!=="string")throw cronError("expr","empty","");
+  let e=expr.trim().replace(/\s+/g," ");
+  if(!e)throw cronError("expr","empty","");
+  if(e.startsWith("@")){
+    const a=ALIASES[e.toLowerCase()];
+    if(!a)throw cronError("expr","badAlias",e);
+    e=a;
+  }
+  const parts=e.split(" ");
+  if(parts.length!==5)throw cronError("expr","fieldCount",String(parts.length));
+  const out={expr:e,raw:parts};
+  FIELD_DEFS.forEach((def,i)=>{out[def.key]=parseField(parts[i],def);});
+  out.times=[];
+  [...out.hour.values].sort((a,b)=>a-b).forEach(h=>[...out.minute.values].sort((a,b)=>a-b).forEach(m=>out.times.push([h,m])));
+  return out;
+}
+function dayMatches(cron,d){
+  if(!cron.month.values.has(d.getMonth()+1))return false;
+  const domM=cron.dom.values.has(d.getDate());
+  const dowM=cron.dow.values.has(d.getDay());
+  if(cron.dom.restricted&&cron.dow.restricted)return domM||dowM;
+  if(cron.dom.restricted)return domM;
+  if(cron.dow.restricted)return dowM;
+  return true;
+}
+function realTime(day,h,m){
+  const t=new Date(day.getFullYear(),day.getMonth(),day.getDate(),h,m);
+  return (t.getHours()===h&&t.getMinutes()===m)?t:null; // null = nonexistent (DST gap)
+}
+function nextRuns(cron,from,count){
+  const runs=[];const start=new Date(from.getTime());
+  start.setSeconds(0,0);start.setMinutes(start.getMinutes()+1);
+  const day=new Date(start.getFullYear(),start.getMonth(),start.getDate());
+  for(let i=0;i<366*100&&runs.length<count;i++){
+    if(dayMatches(cron,day)){
+      for(const[h,m]of cron.times){
+        const t=realTime(day,h,m);
+        if(t&&t>=start){runs.push(t);if(runs.length>=count)break;}
+      }
+    }
+    day.setDate(day.getDate()+1);
+  }
+  return runs;
+}
+function runsInWindow(cron,from,days){
+  const end=new Date(from.getTime()+days*864e5);let n=0;
+  const day=new Date(from.getFullYear(),from.getMonth(),from.getDate());
+  for(let i=0;i<=days+1;i++){
+    if(dayMatches(cron,day)){
+      const nextDay=new Date(day.getFullYear(),day.getMonth(),day.getDate()+1);
+      const fullDay=day>from&&nextDay<=new Date(end.getTime()+1)&& (nextDay-day)===864e5;
+      if(fullDay&&day.getTime()>from.getTime()&&nextDay.getTime()<=end.getTime()+1&&i>0&&nextDay<=end){
+        n+=cron.times.length;
+      }else{
+        for(const[h,m]of cron.times){
+          const t=realTime(day,h,m);
+          if(t&&t>from&&t<=end)n++;
+        }
+      }
+    }
+    day.setDate(day.getDate()+1);
+  }
+  return n;
+}
+function runsPerDay(cron,from,days){
+  const out=[];
+  for(let i=0;i<days;i++){
+    const day=new Date(from.getFullYear(),from.getMonth(),from.getDate()+i);
+    let count=0;
+    if(dayMatches(cron,day)){
+      if(i===0){for(const[h,m]of cron.times){const t=realTime(day,h,m);if(t&&t>from)count++;}}
+      else count=cron.times.length;
+    }
+    out.push({date:day,count});
+  }
+  return out;
+}
+function heatmap(cron,from){
+  const heat=Array.from({length:7},()=>Array(24).fill(0));
+  for(let i=0;i<28;i++){
+    const day=new Date(from.getFullYear(),from.getMonth(),from.getDate()+i);
+    if(dayMatches(cron,day))for(const[h,m]of cron.times){const t=realTime(day,h,m);if(t&&(i>0||t>from))heat[day.getDay()][h]++;}
+  }
+  return heat;
+}
+function overlapRuns(a,b,from,days,cap){
+  cap=(cap===undefined?50:cap);const hits=[];let total=0;
+  const day=new Date(from.getFullYear(),from.getMonth(),from.getDate());
+  const end=new Date(from.getTime()+days*864e5);
+  for(let i=0;i<=days+1;i++){
+    if(dayMatches(a,day)&&dayMatches(b,day)){
+      const bSet=new Set(b.times.map(t=>t[0]*60+t[1]));
+      for(const[h,m]of a.times){
+        if(bSet.has(h*60+m)){
+          const t=realTime(day,h,m);
+          if(t&&t>from&&t<=end){total++;if(hits.length<cap)hits.push(t);}
+        }
+      }
+    }
+    day.setDate(day.getDate()+1);
+  }
+  return{total,hits};
+}
+function gapStats(runs){
+  if(runs.length<2)return null;
+  const gaps=[];for(let i=1;i<runs.length;i++)gaps.push((runs[i]-runs[i-1])/60000);
+  return{min:Math.min(...gaps),max:Math.max(...gaps),avg:gaps.reduce((s,x)=>s+x,0)/gaps.length};
+}
+/*CORE-END*/
+</script>
+<script>
+const $=id=>document.getElementById(id);
+let lang="ar";try{const _l=localStorage.getItem("cron-lang");if(_l==="ar"||_l==="en")lang=_l;}catch(e){}
+let state=null,codeTab="aps",history=[];
+const T={
+ar:{title:"استوديو Cron ببايثون",subtitle:"محلّل جدولة حقيقي بالكامل · المبرمج مرتضى · المواعيد بتوقيت جهازك المحلي",
+exprTitle:"تعبير Cron",exprLabel:"التعبير (دقيقة ساعة يوم-شهر شهر يوم-أسبوع)",fromLabel:"ابتداءً من",countLabel:"عدد المواعيد",analyze:"حلّل الآن",now:"الآن",
+syntaxNote:"الصيغة: ‏*‎ أي قيمة · ‏*/15‎ كل 15 · ‏1-5‎ مدى · ‏1,15‎ قائمة · أسماء JAN–DEC وSUN–SAT · اختصارات @daily @hourly @weekly @monthly @yearly. قاعدة Cron القياسية: إذا قُيّد يوم الشهر ويوم الأسبوع معاً يعمل الجدول عند تحقق أيٍّ منهما (OR). لا يدعم هذا المحلّل L وW و# ولا حقل الثواني — يرفضها بخطأ واضح بدل تخمينها.",
+fieldsTitle:"تفكيك الحقول",nextTitle:"المواعيد القادمة الحقيقية",when:"الموعد",inLabel:"بعد",gapLabel:"الفاصل عن السابق",
+copyRuns:"نسخ المواعيد",chartTitle:"تشغيلات كل يوم — 14 يوماً قادماً",heatTitle:"خريطة حرارة: يوم الأسبوع × الساعة (4 أسابيع)",
+heatNote:"كل خلية = عدد التشغيلات في تلك الساعة من ذلك اليوم خلال 28 يوماً قادماً، محسوبة من تعبيرك فعلاً.",
+overlapTitle:"كشف تعارض جدولين",expr2Label:"التعبير الثاني",daysLabel:"خلال (يوم)",checkOverlap:"افحص التعارض",
+codeTitle:"كود بايثون جاهز من تعبيرك",copyCode:"نسخ الكود",dlPy:"تنزيل سكربت .py",
+cliNote:"المستودع يضم أيضاً cron_studio.py حقيقياً بالمكتبة القياسية فقط: ‏python3 cron_studio.py \"30 2 * * 1-5\" --next 10‎ و‏--check‎ لرمز خروج CI و‏--overlap‎ لمقارنة جدولين.",
+logTitle:"سجل الأحداث",foot:"جدولة حقيقية محسوبة من تعبيرك، لا مواعيد وهمية",
+kNext:"التشغيل القادم",kIn:"بعد",kDay:"تشغيل/يوم (معدل)",kWeek:"خلال 7 أيام",kMonth:"خلال 30 يوماً",kYear:"خلال 365 يوماً",kGap:"متوسط الفاصل",kTimes:"أوقات باليوم المطابق",
+minute:"الدقيقة",hour:"الساعة",dom:"يوم الشهر",month:"الشهر",dow:"يوم الأسبوع",any:"أي قيمة",values:"قيمة",
+valid:"تعبير صالح ✓",invalid:"خطأ",fieldCount:"لازم 5 حقول بالضبط، وجدت",empty:"التعبير فارغ",badAlias:"اختصار غير معروف",badValue:"قيمة غير مفهومة",badStep:"خطوة غير صالحة",badRange:"مدى غير صالح",rangeOrder:"بداية المدى أكبر من نهايته",outOfRange:"خارج النطاق المسموح",emptyPart:"جزء فارغ في القائمة",
+presets:[["كل دقيقة","* * * * *"],["كل 15 دقيقة","*/15 * * * *"],["كل ساعة","0 * * * *"],["يومياً 2:30 فجراً","30 2 * * *"],["أيام الدوام 9 صباحاً","0 9 * * 1-5"],["كل جمعة 6 مساءً","0 18 * * 5"],["أول الشهر","0 0 1 * *"],["29 شباط (سنة كبيسة)","0 0 29 2 *"],["نسخ احتياطي الأحد","0 3 * * 0"],["كل 6 ساعات","0 */6 * * *"],["ربع سنوي","0 0 1 1,4,7,10 *"],["@daily","@daily"]],
+days:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],
+months:["كانون الثاني","شباط","آذار","نيسان","أيار","حزيران","تموز","آب","أيلول","تشرين الأول","تشرين الثاني","كانون الأول"],
+at:"عند",everyMinute:"كل دقيقة",everyHourMin:m=>"كل ساعة عند الدقيقة "+m,timesList:"الأوقات",onDays:"في أيام",onDom:"في يوم",ofMonth:"من",everyDay:"كل يوم",orRule:"(أو عند تحقق أيٍّ من شرطَي اليوم — قاعدة OR)",
+noOverlap:"لا تعارض: لا يلتقي الجدولان في نفس الدقيقة خلال الفترة ✓",overlapN:(n,d)=>"تعارضات: "+n+" مرة يلتقي فيها الجدولان بنفس الدقيقة خلال "+d+" يوماً. أولها:",
+copied:"نُسخ ✓",analyzed:"حُلّل التعبير",overlapChecked:"فُحص التعارض",exported:"صُدّر",
+sabHi:"هلا! أنا صابونة 🔴 اسألني عن جدولك الحالي أو عن Cron وبايثون.",
+sabQ:["متى التشغيل القادم؟","كم مرة يعمل بالسنة؟","اشرح قاعدة OR","كيف أستخدم المشروع؟"],
+sabPh:"اسأل صابونة…",sabFail:"خدمة صابونة غير متاحة حالياً، جرّب بعد قليل. أسئلة المشروع والجدول أجاوبها محلياً دائماً.",
+min:"دقيقة",hourU:"ساعة",dayU:"يوم",never:"هذا الجدول لا يعمل أبداً — لا موعد يطابقه (مثل 30 شباط). راجع الحقول.",copyFail:"تعذّر النسخ — انسخ يدوياً",noState:"حلّل تعبيراً صالحاً أولاً",everyMinOf:"كل دقيقة في الساعات",atMinutes:"عند الدقائق",ofEveryHour:"من كل ساعة",inHours:"في الساعات",shortDays:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],first20:"(يُعرض أول 20)"},
+en:{title:"Python Cron Studio",subtitle:"Fully real scheduling analyzer · Programmer Mortada · times in your device's local timezone",
+exprTitle:"Cron expression",exprLabel:"Expression (minute hour day-of-month month day-of-week)",fromLabel:"Starting from",countLabel:"Runs to show",analyze:"Analyze",now:"Now",
+syntaxNote:"Syntax: * any · */15 every 15 · 1-5 range · 1,15 list · names JAN–DEC and SUN–SAT · aliases @daily @hourly @weekly @monthly @yearly. Standard cron rule: when both day-of-month and day-of-week are restricted, the job runs when EITHER matches (OR). This analyzer does not support L, W, # or a seconds field — it rejects them with a clear error instead of guessing.",
+fieldsTitle:"Field breakdown",nextTitle:"Real upcoming runs",when:"When",inLabel:"In",gapLabel:"Gap from previous",
+copyRuns:"Copy runs",chartTitle:"Runs per day — next 14 days",heatTitle:"Heatmap: weekday × hour (4 weeks)",
+heatNote:"Each cell = runs in that hour of that weekday over the next 28 days, computed from your actual expression.",
+overlapTitle:"Two-schedule collision check",expr2Label:"Second expression",daysLabel:"Within (days)",checkOverlap:"Check collisions",
+codeTitle:"Ready Python code from your expression",copyCode:"Copy code",dlPy:"Download .py script",
+cliNote:"The repo also ships a real stdlib-only cron_studio.py: python3 cron_studio.py \"30 2 * * 1-5\" --next 10, --check for a CI exit code, --overlap to compare two schedules.",
+logTitle:"Event log",foot:"real scheduling computed from your expression, no fake times",
+kNext:"Next run",kIn:"In",kDay:"Runs/day (avg)",kWeek:"Next 7 days",kMonth:"Next 30 days",kYear:"Next 365 days",kGap:"Avg gap",kTimes:"Times per matching day",
+minute:"Minute",hour:"Hour",dom:"Day of month",month:"Month",dow:"Day of week",any:"any value",values:"values",
+valid:"Valid expression ✓",invalid:"Error",fieldCount:"exactly 5 fields required, found",empty:"expression is empty",badAlias:"unknown alias",badValue:"unrecognized value",badStep:"invalid step",badRange:"invalid range",rangeOrder:"range start greater than end",outOfRange:"out of allowed range",emptyPart:"empty list item",
+presets:[["Every minute","* * * * *"],["Every 15 min","*/15 * * * *"],["Hourly","0 * * * *"],["Daily 02:30","30 2 * * *"],["Weekdays 09:00","0 9 * * 1-5"],["Fridays 18:00","0 18 * * 5"],["1st of month","0 0 1 * *"],["Feb 29 (leap)","0 0 29 2 *"],["Sunday backup","0 3 * * 0"],["Every 6 hours","0 */6 * * *"],["Quarterly","0 0 1 1,4,7,10 *"],["@daily","@daily"]],
+days:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+months:["January","February","March","April","May","June","July","August","September","October","November","December"],
+at:"at",everyMinute:"Every minute",everyHourMin:m=>"Every hour at minute "+m,timesList:"Times",onDays:"on",onDom:"on day",ofMonth:"of",everyDay:"every day",orRule:"(or whenever either day condition matches — the OR rule)",
+noOverlap:"No collisions: the two schedules never share a minute in this window ✓",overlapN:(n,d)=>"Collisions: "+n+" shared minutes within "+d+" days. First ones:",
+copied:"Copied ✓",analyzed:"Analyzed expression",overlapChecked:"Checked collisions",exported:"Exported",
+sabHi:"Hi! I'm Sabouna 🔴 Ask me about your current schedule, cron, or Python.",
+sabQ:["When is the next run?","How many runs per year?","Explain the OR rule","How do I use this project?"],
+sabPh:"Ask Sabouna…",sabFail:"The Sabouna service is unavailable right now; try again shortly. Project and schedule questions I always answer locally.",
+min:"min",hourU:"h",dayU:"d",never:"This schedule never runs — no date matches it (like Feb 30). Check the fields.",copyFail:"Copy failed — copy manually",noState:"Analyze a valid expression first",everyMinOf:"Every minute in hours",atMinutes:"At minutes",ofEveryHour:"of every hour",inHours:"in hours",shortDays:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],first20:"(first 20 shown)"}};
+const t=()=>T[lang];
+function fmtDur(mins){
+  if(mins<1)return "<1 "+t().min;
+  if(mins<59.5)return Math.round(mins)+" "+t().min;
+  if(mins<1439.5){const h=mins/60;return (Math.abs(h-Math.round(h))<0.05?Math.round(h):h.toFixed(1))+" "+t().hourU;}
+  const d=mins/1440;return (Math.abs(d-Math.round(d))<0.05?Math.round(d):d.toFixed(1))+" "+t().dayU;
+}
+function fmtDate(d){
+  return t().days[d.getDay()]+" "+d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+}
+function describe(c){
+  const L=t(),sep=lang==="ar"?"، ":", ";
+  const mins=[...c.minute.values].sort((a,b)=>a-b),hrs=[...c.hour.values].sort((a,b)=>a-b);
+  let head;
+  if(mins.length===60&&hrs.length===24)head=L.everyMinute;
+  else if(mins.length===60)head=L.everyMinOf+" "+hrs.map(h=>String(h).padStart(2,"0")).join(sep);
+  else if(hrs.length===24&&mins.length===1)head=L.everyHourMin(mins[0]);
+  else if(hrs.length===24)head=L.atMinutes+" "+mins.join(sep)+" "+L.ofEveryHour;
+  else if(c.times.length<=6)head=L.at+" "+c.times.map(([h,m])=>String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")).join(sep);
+  else head=L.atMinutes+" "+mins.join(sep)+" — "+L.inHours+" "+hrs.map(h=>String(h).padStart(2,"0")).join(sep);
+  const dowAll=c.dow.values.size===7,domAll=c.dom.values.size===31,monAll=c.month.values.size===12;
+  let day="";
+  const dowTxt=[...c.dow.values].sort((a,b)=>a-b).map(d=>L.days[d]).join(sep);
+  const domTxt=[...c.dom.values].sort((a,b)=>a-b).join(sep);
+  if(c.dom.restricted&&c.dow.restricted&&(domAll||dowAll))day=" — "+L.everyDay;
+  else if(c.dom.restricted&&c.dow.restricted)day=" — "+L.onDom+" "+domTxt+" / "+L.onDays+" "+dowTxt+" "+L.orRule;
+  else if(c.dow.restricted&&!dowAll)day=" — "+L.onDays+" "+dowTxt;
+  else if(c.dom.restricted&&!domAll)day=" — "+L.onDom+" "+domTxt;
+  else day=" — "+L.everyDay;
+  let mon="";
+  if(c.month.restricted&&!monAll)mon=" — "+L.ofMonth+" "+[...c.month.values].sort((a,b)=>a-b).map(m=>L.months[m-1]).join(sep);
+  return head+day+mon;
+}
+function logEv(msg){
+  const el=document.createElement("div");
+  el.textContent=new Date().toLocaleTimeString()+" · "+msg;
+  $("log").prepend(el);while($("log").children.length>50)$("log").lastChild.remove();
+}
+function kpi(icon,val,label){
+  return '<div class="card kpi"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb020" stroke-width="2">'+icon+'</svg><div class="v">'+val+'</div><div class="l">'+label+'</div></div>';
+}
+function analyze(quiet){
+  const L=t();const expr=$("expr").value;
+  let cron;
+  try{cron=parseCron(expr);}
+  catch(e){
+    $("err").textContent="✗ "+L.invalid+": "+(e.field&&L[e.field]?L[e.field]+" — ":"")+(L[e.code]||e.code)+(e.detail?" «"+e.detail+"»":"");
+    $("desc").textContent="";state=null;
+    ["dash","fields","runs","bars","heat"].forEach(id=>$(id).innerHTML="");$("codeOut").textContent="";$("overlapOut").innerHTML="";
+    return;
+  }
+  $("err").innerHTML='<span class="ok">'+L.valid+'</span>';
+  const fromVal=$("from").value;
+  const from=fromVal?new Date(fromVal):new Date();
+  if(isNaN(from)){$("err").textContent="✗ "+L.fromLabel;return;}
+  const count=parseInt($("count").value,10);
+  const runs=nextRuns(cron,from,count);
+  const w7=runsInWindow(cron,from,7),w30=runsInWindow(cron,from,30),w365=runsInWindow(cron,from,365);
+  const gaps=gapStats(nextRuns(cron,from,50));
+  state={cron,from,runs,w7,w30,w365,gaps,expr:cron.expr};
+  $("desc").textContent=describe(cron)+(runs.length===0?" — ⚠ "+L.never:"");
+  const next=runs[0];
+  $("dash").innerHTML=
+    kpi('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',next?fmtDate(next).slice(-5):"—",L.kNext+(next?" · "+fmtDate(next).slice(0,-6):""))+
+    kpi('<path d="M5 12h14M13 6l6 6-6 6"/>',next?fmtDur((next-from)/60000):"—",L.kIn)+
+    kpi('<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',(w365/365<0.01&&w365>0?(w365/365).toFixed(4):(w365/365).toFixed(w365/365<10?2:1)),L.kDay)+
+    kpi('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',w7,L.kWeek)+
+    kpi('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/>',w30,L.kMonth)+
+    kpi('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',w365.toLocaleString(),L.kYear)+
+    kpi('<path d="M4 12h4l2-6 4 12 2-6h4"/>',gaps?fmtDur(gaps.avg):"—",L.kGap)+
+    kpi('<path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/>',cron.times.length,L.kTimes);
+  $("fields").innerHTML=FIELD_DEFS.map(def=>{
+    const f=cron[def.key];const vals=[...f.values].sort((a,b)=>a-b);
+    const label=v=>def.key==="dow"?L.shortDays[v]:def.key==="month"?L.months[v-1]:v;
+    return '<div class="field"><b>'+L[def.key]+'</b> <span class="mono">'+cron.raw[FIELD_DEFS.indexOf(def)]+'</span><div class="note">'+(f.restricted?vals.length+" "+L.values:L.any)+'</div><div class="chips">'+vals.slice(0,31).map(v=>'<span class="chip">'+label(v)+'</span>').join("")+(vals.length>31?'<span class="chip">…</span>':"")+'</div></div>';
+  }).join("");
+  $("runs").innerHTML=runs.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+fmtDate(r)+'</td><td>'+fmtDur((r-from)/60000)+'</td><td>'+(i?fmtDur((r-runs[i-1])/60000):"—")+'</td></tr>').join("");
+  const per=runsPerDay(cron,from,14);const mx=Math.max(1,...per.map(p=>p.count));
+  $("bars").innerHTML=per.map(p=>'<div class="barCol"><div class="bar" role="img" aria-label="'+fmtDate(p.date)+' — '+p.count+'" title="'+fmtDate(p.date)+' — '+p.count+'" style="height:'+Math.max(3,p.count/mx*100)+'%;width:100%"><span>'+p.count+'</span></div><small>'+p.date.getDate()+"/"+(p.date.getMonth()+1)+'</small></div>').join("");
+  const heat=heatmap(cron,from);const hmx=Math.max(1,...heat.flat());
+  let hh='<div></div>'+Array.from({length:24},(_,h)=>'<div style="text-align:center;color:var(--mut)">'+(h%6===0?h:"")+'</div>').join("");
+  for(let d=0;d<7;d++){
+    hh+='<div class="dl">'+L.shortDays[d]+'</div>';
+    for(let h=0;h<24;h++){const v=heat[d][h];hh+='<div class="cell" title="'+L.days[d]+" "+h+":00 — "+v+'" style="background:'+(v?"rgba(255,"+Math.round(176-120*v/hmx)+",32,"+(0.25+0.75*v/hmx)+")":"rgba(255,255,255,.05)")+'"></div>';}
+  }
+  $("heat").innerHTML=hh;
+  renderCode();
+  if(!quiet)logEv(L.analyzed+": "+cron.expr+" → "+w365.toLocaleString()+"/365d");
+}
+function fieldList(cron,key,names){
+  const f=cron[key];
+  if(!f.restricted)return "*";
+  return [...f.values].sort((a,b)=>a-b).map(v=>names?names[v]:v).join(",");
+}
+function pyCode(){
+  if(!state)return "";
+  const c=state.cron,p=state.expr.split(" ");
+  const DOW_NAMES=["sun","mon","tue","wed","thu","fri","sat"];
+  if(codeTab==="aps"){
+    const orWarn=(c.dom.restricted&&c.dow.restricted)?[
+"# NOTE: cron runs when day OR day_of_week matches; a single CronTrigger",
+"# requires BOTH. For exact cron semantics use OrTrigger with two triggers:",
+"#   OrTrigger([CronTrigger(minute=...,hour=...,day=...),",
+"#              CronTrigger(minute=...,hour=...,day_of_week=...)])"]:[];
+    return [
+"# Python Cron Studio — Programmer Mortada / المبرمج مرتضى",
+"# pip install apscheduler  (weekday names used: APScheduler numbers Mon=0, cron Sun=0)",
+"from apscheduler.schedulers.blocking import BlockingScheduler",
+"from apscheduler.triggers.cron import CronTrigger",
+...orWarn,"",
+"def job():",
+"    print('running scheduled job')  # TODO: your code here",
+"",
+"scheduler = BlockingScheduler()",
+"scheduler.add_job(job, CronTrigger(",
+"    minute='"+fieldList(c,"minute")+"', hour='"+fieldList(c,"hour")+"', day='"+fieldList(c,"dom")+"',",
+"    month='"+fieldList(c,"month")+"', day_of_week='"+fieldList(c,"dow",DOW_NAMES)+"'))",
+"scheduler.start()"].join("\n");
+  }
+  if(codeTab==="croniter")return [
+"# Python Cron Studio — Programmer Mortada / المبرمج مرتضى",
+"# pip install croniter",
+"from datetime import datetime",
+"from croniter import croniter",
+"",
+"expr = '"+state.expr.replace(/\?/g,"*")+"'",
+"it = croniter(expr, datetime.now())",
+"for _ in range(10):",
+"    print(it.get_next(datetime))"].join("\n");
+  const cronLine=[fieldList(c,"minute"),fieldList(c,"hour"),fieldList(c,"dom"),fieldList(c,"month"),fieldList(c,"dow")].join(" ");
+  const vixie=(c.dom.restricted&&c.dow.restricted)?["# NOTE: standard cron OR rule applies (day OR weekday)."]:[];
+  return [
+"# Python Cron Studio — Programmer Mortada / المبرمج مرتضى",
+"# Add with: crontab -e   (Linux/macOS)",
+...vixie,
+cronLine+"  /usr/bin/python3 /path/to/your_script.py >> /var/log/job.log 2>&1",
+"",
+"# Verify first:  python3 cron_studio.py '"+state.expr.replace(/\?/g,"*")+"' --next 10"].join("\n");
+}
+function renderCode(){$("codeOut").textContent=pyCode();}
+function download(name,text,type){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([text],{type:type||"text/plain"}));
+  a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function checkOverlap(){
+  const L=t();if(!state){analyze();if(!state)return;}
+  let b;try{b=parseCron($("expr2").value);}
+  catch(e){$("overlapOut").textContent="✗ "+(e.field&&L[e.field]?L[e.field]+" — ":"")+(L[e.code]||e.code)+(e.detail?" «"+e.detail+"»":"");$("overlapOut").style.color="var(--red)";return;}
+  const days=parseInt($("odays").value,10);
+  const res=overlapRuns(state.cron,b,state.from,days,20);
+  $("overlapOut").style.color="";
+  $("overlapOut").innerHTML=res.total===0?'<p class="ok">'+L.noOverlap+'</p>':
+    '<p style="color:var(--acc);font-weight:700">'+L.overlapN(res.total,days)+(res.total>res.hits.length?" "+L.first20:"")+'</p><div class="chips" style="margin-top:8px">'+res.hits.map(h=>'<span class="chip">'+fmtDate(h)+'</span>').join("")+'</div>';
+  logEv(L.overlapChecked+": "+state.expr+" × "+b.expr+" = "+res.total);
+}
+function applyLang(){
+  const L=t();
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-i]").forEach(el=>{el.textContent=L[el.dataset.i]||"";});
+  $("langBtn").textContent=lang==="ar"?"English":"العربية";
+  $("presets").innerHTML=L.presets.map(p=>'<button data-expr="'+p[1]+'">'+p[0]+' <span class="mono">'+p[1]+'</span></button>').join("");
+  document.querySelectorAll("#presets button").forEach(b=>b.onclick=()=>{$("expr").value=b.dataset.expr;analyze();});
+  $("sabInput").placeholder=L.sabPh;
+  $("sabQuick").innerHTML=L.sabQ.map(q=>'<button>'+q+'</button>').join("");
+  document.querySelectorAll("#sabQuick button").forEach(b=>b.onclick=()=>askSab(b.textContent));
+  try{localStorage.setItem("cron-lang",lang);}catch(e){}
+}
+$("langBtn").onclick=()=>{lang=lang==="ar"?"en":"ar";applyLang();analyze(true);if($("overlapOut").innerHTML)checkOverlap();};
+$("analyzeBtn").onclick=()=>analyze();
+let debounce=null;
+$("expr").addEventListener("input",()=>{clearTimeout(debounce);debounce=setTimeout(()=>analyze(true),150);});
+setInterval(()=>{if(!$("from").value&&state)analyze(true);},30000);
+$("from").addEventListener("change",analyze);
+$("count").addEventListener("change",analyze);
+$("nowBtn").onclick=()=>{$("from").value="";analyze();};
+$("overlapBtn").onclick=checkOverlap;
+document.querySelectorAll("#codeTabs button").forEach(b=>{b.setAttribute("role","tab");b.setAttribute("aria-selected",b.classList.contains("on"));b.onclick=()=>{codeTab=b.dataset.tab;document.querySelectorAll("#codeTabs button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-selected",x===b);});renderCode();};});
+async function copyText(text){
+  if(!text){logEv(t().noState);return;}
+  try{await navigator.clipboard.writeText(text);logEv(t().copied);}
+  catch(e){logEv(t().copyFail);}
+}
+$("copyCode").onclick=()=>copyText(pyCode());
+$("copyBtn").onclick=()=>copyText(state?state.runs.map(fmtDate).join("\n"):"");
+$("csvBtn").onclick=()=>{if(!state){logEv(t().noState);return;}download("cron-runs.csv","n,run_at_utc,run_at_local\n"+state.runs.map((r,i)=>(i+1)+","+r.toISOString()+","+fmtDate(r)).join("\n"),"text/csv");logEv(t().exported+" CSV");};
+$("jsonBtn").onclick=()=>{if(!state){logEv(t().noState);return;}download("cron-schedule.json",JSON.stringify({expression:state.expr,description:describe(state.cron),next_runs:state.runs.map(r=>r.toISOString()),runs_7d:state.w7,runs_30d:state.w30,runs_365d:state.w365,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone,from:state.from.toISOString(),credit:"Programmer Mortada / المبرمج مرتضى"},null,2),"application/json");logEv(t().exported+" JSON");};
+$("dlPy").onclick=()=>{if(!state){logEv(t().noState);return;}if(codeTab==="crontab"){download("crontab.txt",pyCode());logEv(t().exported+" crontab.txt");}else{download("my_schedule.py",pyCode(),"text/x-python");logEv(t().exported+" .py");}};
+/* Sabouna AI */
+const pupils=document.querySelectorAll("#sabBtn .pupil");
+function moveEyes(x,y){
+  pupils.forEach(p=>{
+    const r=p.parentElement.getBoundingClientRect();
+    const dx=x-(r.left+r.width/2),dy=y-(r.top+r.height/2);
+    const a=Math.atan2(dy,dx),d=Math.min(3.5,Math.hypot(dx,dy)/40);
+    p.style.transform="translate("+(Math.cos(a)*d)+"px,"+(Math.sin(a)*d)+"px)";
+  });
+}
+addEventListener("pointermove",e=>moveEyes(e.clientX,e.clientY));
+addEventListener("pointerdown",e=>moveEyes(e.clientX,e.clientY));
+addEventListener("touchmove",e=>{if(e.touches[0])moveEyes(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+$("sabBtn").onclick=()=>{
+  const open=$("sabPanel").classList.toggle("open");
+  $("sabBtn").setAttribute("aria-expanded",open);
+  if(open){if(!$("sabMsgs").children.length)addMsg(t().sabHi,"bot");$("sabInput").focus();}
+};
+function closeSab(){$("sabPanel").classList.remove("open");$("sabBtn").setAttribute("aria-expanded","false");$("sabBtn").focus();}
+$("sabClose").onclick=closeSab;
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("sabPanel").classList.contains("open"))closeSab();});
+function addMsg(text,who){
+  const d=document.createElement("div");d.className="msg "+who;d.textContent=text;
+  $("sabMsgs").appendChild(d);$("sabMsgs").scrollTop=1e9;return d;
+}
+function localAnswer(q){
+  const L=t(),s=q.toLowerCase();
+  if(/من صنع|من طور|من طوّر|صانعك|مطوّرك|مطورك|who made|who built|who created|your developer|your creator/.test(s))return lang==="ar"?"صنعني وطوّرني المبرمج مرتضى، وأنا صابونة AI 🔴":"I was made and developed by Programmer Mortada — I'm Sabouna AI 🔴";
+  if(/اسمك|من أنت|من انت|your name|who are you/.test(s))return lang==="ar"?"أنا صابونة AI 🔴 مساعدك داخل هذا المشروع، صناعة المبرمج مرتضى.":"I'm Sabouna AI 🔴 your assistant inside this project, made by Programmer Mortada.";
+  if(/تعارض|overlap|collision/.test(s))return lang==="ar"?"قسم «كشف تعارض جدولين» بالأسفل يقارن جدولك الحالي بتعبير ثانٍ ويعرض كل دقيقة يلتقيان فيها خلال الفترة التي تختارها.":"The collision section below compares your current schedule with a second expression and lists every shared minute in your chosen window.";
+  if(/apscheduler|croniter|crontab|كود|\bcode\b/.test(s))return lang==="ar"?"قسم كود بايثون يولّد من تعبيرك الحالي كود APScheduler وcroniter وسطر crontab جاهزاً للنسخ أو التنزيل.":"The Python code section generates APScheduler, croniter, and crontab code from your current expression, ready to copy or download.";
+  if(/قاعدة|يوم الشهر|\bor rule\b/.test(s))return lang==="ar"?"قاعدة OR: إذا قيّدت يوم الشهر ويوم الأسبوع معاً (مثل 0 0 1 * 1) يعمل الجدول في أول الشهر وأيضاً كل اثنين — يكفي تحقق شرط واحد. أما إذا تركت أحدهما * فيحكم الشرط الآخر وحده.":"The OR rule: if both day-of-month and day-of-week are restricted (e.g. 0 0 1 * 1), the job runs on the 1st AND every Monday — either match is enough. Leave one as * and the other alone decides.";
+  if(/كيف أستخدم|كيف استخدم|طريقة الاستخدام|how (do|to) (i )?use|how does this (project|tool) work|ما هذا المشروع|what is this project/.test(s))return lang==="ar"?"اكتب تعبير Cron أو اختر مثالاً جاهزاً، وستحسب اللوحة مواعيده الحقيقية وإحصائياته فوراً. جرّب كشف التعارض مع جدول ثانٍ، ثم انسخ كود APScheduler أو نزّل سكربت بايثون. المشروع من المبرمج مرتضى.":"Type a cron expression or pick a preset; the dashboard instantly computes its real runs and stats. Try the collision check against a second schedule, then copy the APScheduler code or download the Python script. Built by Programmer Mortada.";
+  if(!state)return null;
+  if(/قادم|التالي|\bnext\b/.test(s)){
+    if(!state.runs.length)return (lang==="ar"?"جدولك «":"Your schedule \"")+state.expr+(lang==="ar"?"» لا يعمل أبداً — لا موعد يطابقه. راجع الحقول.":"\" never runs — no date matches it. Check the fields.");
+    return (lang==="ar"?"التشغيل القادم لجدولك «":"Next run of your schedule \"")+state.expr+(lang==="ar"?"» هو ":"\" is ")+fmtDate(state.runs[0])+" ("+L.kIn+" "+fmtDur((state.runs[0]-state.from)/60000)+").";
+  }
+  if(/سنة|\byear\b|كم مرة|how many/.test(s))return (lang==="ar"?"جدولك يعمل ":"Your schedule runs ")+state.w365.toLocaleString()+(lang==="ar"?" مرة خلال 365 يوماً، و":" times in 365 days, ")+state.w30+(lang==="ar"?" خلال 30 يوماً، و":" in 30 days, and ")+state.w7+(lang==="ar"?" خلال 7 أيام.":" in 7 days.");
+  return null;
+}
+async function askSab(q){
+  if(!q.trim())return;
+  addMsg(q,"me");
+  const local=localAnswer(q);
+  if(local){addMsg(local,"bot");return;} // local project data never leaves the device
+  const wait=addMsg("","bot");wait.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';
+  try{
+    const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),20000);
+    const r=await fetch("https://sabouna-ai-production.up.railway.app/api/assistant/chat",{method:"POST",headers:{"Content-Type":"application/json"},signal:ctrl.signal,body:JSON.stringify({message:q,project:"Python Cron Studio",lang:lang,history:history.slice(-10)})});
+    clearTimeout(timer);
+    const data=await r.json().catch(()=>({}));
+    const reply=data.reply||data.error||t().sabFail;
+    wait.textContent=reply;
+    history.push({role:"user",content:q},{role:"assistant",content:reply});
+  }catch(e){wait.textContent=t().sabFail;}
+  $("sabMsgs").scrollTop=1e9;
+}
+$("sabForm").onsubmit=e=>{e.preventDefault();const v=$("sabInput").value;$("sabInput").value="";askSab(v);};
+applyLang();analyze();
+</script>
+</body>
+</html>
