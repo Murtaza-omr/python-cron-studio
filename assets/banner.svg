@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111936"/><stop offset=".55" stop-color="#2a1e5c"/><stop offset="1" stop-color="#5c2a1e"/></linearGradient>
+<linearGradient id="a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffb020"/><stop offset="1" stop-color="#ff5a3c"/></linearGradient></defs>
+<rect width="1200" height="320" fill="url(#g)"/>
+<g transform="translate(130,160)"><circle r="86" fill="none" stroke="#ffb020" stroke-width="7"/>
+<g stroke="#4cc9ff" stroke-width="7" stroke-linecap="round"><line x1="0" y1="0" x2="0" y2="-58"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="12s" repeatCount="indefinite"/></line></g>
+<g stroke="#ff5a3c" stroke-width="7" stroke-linecap="round"><line x1="0" y1="0" x2="44" y2="0"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="72s" repeatCount="indefinite"/></line></g>
+<circle r="9" fill="#fff"/></g>
+<text x="270" y="128" font-family="Segoe UI,Arial,sans-serif" font-size="54" font-weight="800" fill="#eef2ff">Python Cron Studio</text>
+<text x="272" y="182" font-family="Segoe UI,Arial,sans-serif" font-size="30" fill="#ffb020">استوديو Cron ببايثون · 30 2 * * 1-5</text>
+<text x="272" y="232" font-family="Segoe UI,Arial,sans-serif" font-size="24" fill="#a7b2d8">Real runs · collisions · APScheduler code — Programmer Mortada / المبرمج مرتضى</text>
+<circle cx="1090" cy="86" r="42" fill="#e62117"><animate attributeName="cy" values="86;74;86" dur="3s" repeatCount="indefinite"/></circle>
+<circle cx="1074" cy="80" r="9" fill="#fff"/><circle cx="1106" cy="80" r="9" fill="#fff"/>
+<circle cx="1074" cy="82" r="4" fill="#141414"/><circle cx="1106" cy="82" r="4" fill="#141414"/>
+<rect x="270" y="262" width="660" height="6" rx="3" fill="url(#a)"/>
+</svg>
