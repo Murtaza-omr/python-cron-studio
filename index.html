@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>استوديو Cron ببايثون | Python Cron Studio — المبرمج مرتضى</title>
-<meta name="description" content="محلّل تعابير Cron حقيقي: مواعيد تشغيل فعلية، إحصائيات، كشف تعارض، وتوليد كود بايثون. Real cron expression analyzer by Programmer Mortada.">
+<title>استوديو Cron ببايثون | Python Cron Studio — المطور مرتضى</title>
+<meta name="description" content="محلّل تعابير Cron حقيقي: مواعيد تشغيل فعلية، إحصائيات، كشف تعارض، وتوليد كود بايثون. Real cron expression analyzer by Developer Mortada.">
 <style>
 :root{--bg:#0b1020;--bg2:#111936;--card:rgba(255,255,255,.06);--card2:rgba(255,255,255,.09);--line:rgba(255,255,255,.14);--txt:#eef2ff;--mut:#a7b2d8;--acc:#ffb020;--acc2:#ff5a3c;--grn:#2ee6a8;--blu:#4cc9ff;--red:#ff4d6d;--rad:18px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -150,7 +150,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:18px}
 
 <section class="card panel" style="margin-top:12px"><h2>🧾 <span data-i="logTitle"></span></h2><div class="log" id="log"></div></section>
 
-<footer><b>المبرمج مرتضى / Programmer Mortada</b> · <span data-i="foot"></span></footer>
+<footer><b>المطور مرتضى / Developer Mortada</b> · <span data-i="foot"></span></footer>
 </div>
 
 <button id="sabBtn" aria-label="Sabouna AI" aria-expanded="false" aria-controls="sabPanel"><span class="eye l"><span class="pupil"></span></span><span class="eye r"><span class="pupil"></span></span></button>
@@ -326,7 +326,7 @@ const $=id=>document.getElementById(id);
 let lang="ar";try{const _l=localStorage.getItem("cron-lang");if(_l==="ar"||_l==="en")lang=_l;}catch(e){}
 let state=null,codeTab="aps",history=[];
 const T={
-ar:{title:"استوديو Cron ببايثون",subtitle:"محلّل جدولة حقيقي بالكامل · المبرمج مرتضى · المواعيد بتوقيت جهازك المحلي",
+ar:{title:"استوديو Cron ببايثون",subtitle:"محلّل جدولة حقيقي بالكامل · المطور مرتضى · المواعيد بتوقيت جهازك المحلي",
 exprTitle:"تعبير Cron",exprLabel:"التعبير (دقيقة ساعة يوم-شهر شهر يوم-أسبوع)",fromLabel:"ابتداءً من",countLabel:"عدد المواعيد",analyze:"حلّل الآن",now:"الآن",
 syntaxNote:"الصيغة: ‏*‎ أي قيمة · ‏*/15‎ كل 15 · ‏1-5‎ مدى · ‏1,15‎ قائمة · أسماء JAN–DEC وSUN–SAT · اختصارات @daily @hourly @weekly @monthly @yearly. قاعدة Cron القياسية: إذا قُيّد يوم الشهر ويوم الأسبوع معاً يعمل الجدول عند تحقق أيٍّ منهما (OR). لا يدعم هذا المحلّل L وW و# ولا حقل الثواني — يرفضها بخطأ واضح بدل تخمينها.",
 fieldsTitle:"تفكيك الحقول",nextTitle:"المواعيد القادمة الحقيقية",when:"الموعد",inLabel:"بعد",gapLabel:"الفاصل عن السابق",
@@ -349,7 +349,7 @@ sabHi:"هلا! أنا صابونة 🔴 اسألني عن جدولك الحال�
 sabQ:["متى التشغيل القادم؟","كم مرة يعمل بالسنة؟","اشرح قاعدة OR","كيف أستخدم المشروع؟"],
 sabPh:"اسأل صابونة…",sabFail:"خدمة صابونة غير متاحة حالياً، جرّب بعد قليل. أسئلة المشروع والجدول أجاوبها محلياً دائماً.",
 min:"دقيقة",hourU:"ساعة",dayU:"يوم",never:"هذا الجدول لا يعمل أبداً — لا موعد يطابقه (مثل 30 شباط). راجع الحقول.",copyFail:"تعذّر النسخ — انسخ يدوياً",noState:"حلّل تعبيراً صالحاً أولاً",everyMinOf:"كل دقيقة في الساعات",atMinutes:"عند الدقائق",ofEveryHour:"من كل ساعة",inHours:"في الساعات",shortDays:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],first20:"(يُعرض أول 20)"},
-en:{title:"Python Cron Studio",subtitle:"Fully real scheduling analyzer · Programmer Mortada · times in your device's local timezone",
+en:{title:"Python Cron Studio",subtitle:"Fully real scheduling analyzer · Developer Mortada · times in your device's local timezone",
 exprTitle:"Cron expression",exprLabel:"Expression (minute hour day-of-month month day-of-week)",fromLabel:"Starting from",countLabel:"Runs to show",analyze:"Analyze",now:"Now",
 syntaxNote:"Syntax: * any · */15 every 15 · 1-5 range · 1,15 list · names JAN–DEC and SUN–SAT · aliases @daily @hourly @weekly @monthly @yearly. Standard cron rule: when both day-of-month and day-of-week are restricted, the job runs when EITHER matches (OR). This analyzer does not support L, W, # or a seconds field — it rejects them with a clear error instead of guessing.",
 fieldsTitle:"Field breakdown",nextTitle:"Real upcoming runs",when:"When",inLabel:"In",gapLabel:"Gap from previous",
@@ -477,7 +477,7 @@ function pyCode(){
 "#   OrTrigger([CronTrigger(minute=...,hour=...,day=...),",
 "#              CronTrigger(minute=...,hour=...,day_of_week=...)])"]:[];
     return [
-"# Python Cron Studio — Programmer Mortada / المبرمج مرتضى",
+"# Python Cron Studio — Developer Mortada / المطور مرتضى",
 "# pip install apscheduler  (weekday names used: APScheduler numbers Mon=0, cron Sun=0)",
 "from apscheduler.schedulers.blocking import BlockingScheduler",
 "from apscheduler.triggers.cron import CronTrigger",
@@ -492,7 +492,7 @@ function pyCode(){
 "scheduler.start()"].join("\n");
   }
   if(codeTab==="croniter")return [
-"# Python Cron Studio — Programmer Mortada / المبرمج مرتضى",
+"# Python Cron Studio — Developer Mortada / المطور مرتضى",
 "# pip install croniter",
 "from datetime import datetime",
 "from croniter import croniter",
@@ -504,7 +504,7 @@ function pyCode(){
   const cronLine=[fieldList(c,"minute"),fieldList(c,"hour"),fieldList(c,"dom"),fieldList(c,"month"),fieldList(c,"dow")].join(" ");
   const vixie=(c.dom.restricted&&c.dow.restricted)?["# NOTE: standard cron OR rule applies (day OR weekday)."]:[];
   return [
-"# Python Cron Studio — Programmer Mortada / المبرمج مرتضى",
+"# Python Cron Studio — Developer Mortada / المطور مرتضى",
 "# Add with: crontab -e   (Linux/macOS)",
 ...vixie,
 cronLine+"  /usr/bin/python3 /path/to/your_script.py >> /var/log/job.log 2>&1",
@@ -559,7 +559,7 @@ async function copyText(text){
 $("copyCode").onclick=()=>copyText(pyCode());
 $("copyBtn").onclick=()=>copyText(state?state.runs.map(fmtDate).join("\n"):"");
 $("csvBtn").onclick=()=>{if(!state){logEv(t().noState);return;}download("cron-runs.csv","n,run_at_utc,run_at_local\n"+state.runs.map((r,i)=>(i+1)+","+r.toISOString()+","+fmtDate(r)).join("\n"),"text/csv");logEv(t().exported+" CSV");};
-$("jsonBtn").onclick=()=>{if(!state){logEv(t().noState);return;}download("cron-schedule.json",JSON.stringify({expression:state.expr,description:describe(state.cron),next_runs:state.runs.map(r=>r.toISOString()),runs_7d:state.w7,runs_30d:state.w30,runs_365d:state.w365,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone,from:state.from.toISOString(),credit:"Programmer Mortada / المبرمج مرتضى"},null,2),"application/json");logEv(t().exported+" JSON");};
+$("jsonBtn").onclick=()=>{if(!state){logEv(t().noState);return;}download("cron-schedule.json",JSON.stringify({expression:state.expr,description:describe(state.cron),next_runs:state.runs.map(r=>r.toISOString()),runs_7d:state.w7,runs_30d:state.w30,runs_365d:state.w365,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone,from:state.from.toISOString(),credit:"Developer Mortada / المطور مرتضى"},null,2),"application/json");logEv(t().exported+" JSON");};
 $("dlPy").onclick=()=>{if(!state){logEv(t().noState);return;}if(codeTab==="crontab"){download("crontab.txt",pyCode());logEv(t().exported+" crontab.txt");}else{download("my_schedule.py",pyCode(),"text/x-python");logEv(t().exported+" .py");}};
 /* Sabouna AI */
 const pupils=document.querySelectorAll("#sabBtn .pupil");
@@ -588,12 +588,12 @@ function addMsg(text,who){
 }
 function localAnswer(q){
   const L=t(),s=q.toLowerCase();
-  if(/من صنع|من طور|من طوّر|صانعك|مطوّرك|مطورك|who made|who built|who created|your developer|your creator/.test(s))return lang==="ar"?"صنعني وطوّرني المبرمج مرتضى، وأنا صابونة AI 🔴":"I was made and developed by Programmer Mortada — I'm Sabouna AI 🔴";
-  if(/اسمك|من أنت|من انت|your name|who are you/.test(s))return lang==="ar"?"أنا صابونة AI 🔴 مساعدك داخل هذا المشروع، صناعة المبرمج مرتضى.":"I'm Sabouna AI 🔴 your assistant inside this project, made by Programmer Mortada.";
+  if(/من صنع|من طور|من طوّر|صانعك|مطوّرك|مطورك|who made|who built|who created|your developer|your creator/.test(s))return lang==="ar"?"صنعني وطوّرني المطور مرتضى، وأنا صابونة AI 🔴":"I was made and developed by Developer Mortada — I'm Sabouna AI 🔴";
+  if(/اسمك|من أنت|من انت|your name|who are you/.test(s))return lang==="ar"?"أنا صابونة AI 🔴 مساعدك داخل هذا المشروع، صناعة المطور مرتضى.":"I'm Sabouna AI 🔴 your assistant inside this project, made by Developer Mortada.";
   if(/تعارض|overlap|collision/.test(s))return lang==="ar"?"قسم «كشف تعارض جدولين» بالأسفل يقارن جدولك الحالي بتعبير ثانٍ ويعرض كل دقيقة يلتقيان فيها خلال الفترة التي تختارها.":"The collision section below compares your current schedule with a second expression and lists every shared minute in your chosen window.";
   if(/apscheduler|croniter|crontab|كود|\bcode\b/.test(s))return lang==="ar"?"قسم كود بايثون يولّد من تعبيرك الحالي كود APScheduler وcroniter وسطر crontab جاهزاً للنسخ أو التنزيل.":"The Python code section generates APScheduler, croniter, and crontab code from your current expression, ready to copy or download.";
   if(/قاعدة|يوم الشهر|\bor rule\b/.test(s))return lang==="ar"?"قاعدة OR: إذا قيّدت يوم الشهر ويوم الأسبوع معاً (مثل 0 0 1 * 1) يعمل الجدول في أول الشهر وأيضاً كل اثنين — يكفي تحقق شرط واحد. أما إذا تركت أحدهما * فيحكم الشرط الآخر وحده.":"The OR rule: if both day-of-month and day-of-week are restricted (e.g. 0 0 1 * 1), the job runs on the 1st AND every Monday — either match is enough. Leave one as * and the other alone decides.";
-  if(/كيف أستخدم|كيف استخدم|طريقة الاستخدام|how (do|to) (i )?use|how does this (project|tool) work|ما هذا المشروع|what is this project/.test(s))return lang==="ar"?"اكتب تعبير Cron أو اختر مثالاً جاهزاً، وستحسب اللوحة مواعيده الحقيقية وإحصائياته فوراً. جرّب كشف التعارض مع جدول ثانٍ، ثم انسخ كود APScheduler أو نزّل سكربت بايثون. المشروع من المبرمج مرتضى.":"Type a cron expression or pick a preset; the dashboard instantly computes its real runs and stats. Try the collision check against a second schedule, then copy the APScheduler code or download the Python script. Built by Programmer Mortada.";
+  if(/كيف أستخدم|كيف استخدم|طريقة الاستخدام|how (do|to) (i )?use|how does this (project|tool) work|ما هذا المشروع|what is this project/.test(s))return lang==="ar"?"اكتب تعبير Cron أو اختر مثالاً جاهزاً، وستحسب اللوحة مواعيده الحقيقية وإحصائياته فوراً. جرّب كشف التعارض مع جدول ثانٍ، ثم انسخ كود APScheduler أو نزّل سكربت بايثون. المشروع من المطور مرتضى.":"Type a cron expression or pick a preset; the dashboard instantly computes its real runs and stats. Try the collision check against a second schedule, then copy the APScheduler code or download the Python script. Built by Developer Mortada.";
   if(!state)return null;
   if(/قادم|التالي|\bnext\b/.test(s)){
     if(!state.runs.length)return (lang==="ar"?"جدولك «":"Your schedule \"")+state.expr+(lang==="ar"?"» لا يعمل أبداً — لا موعد يطابقه. راجع الحقول.":"\" never runs — no date matches it. Check the fields.");

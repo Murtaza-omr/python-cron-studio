@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Python Cron Studio CLI — المبرمج مرتضى / Programmer Mortada.
+"""Python Cron Studio CLI — المطور مرتضى / Developer Mortada.
 
 Real cron expression analysis with the standard library only.
 
@@ -176,7 +176,7 @@ def overlap(a: Cron, b: Cron, start: datetime, days: int, cap=20):
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(
-        description="Python Cron Studio — Programmer Mortada")
+        description="Python Cron Studio — Developer Mortada")
     ap.add_argument("expression", help='cron expression, e.g. "30 2 * * 1-5"')
     ap.add_argument("--next", type=int, default=5, metavar="N",
                     help="show next N runs (default 5)")

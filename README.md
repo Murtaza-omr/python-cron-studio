@@ -1,6 +1,6 @@
 # استوديو Cron ببايثون | Python Cron Studio
 
-**المبرمج مرتضى / Programmer Mortada** — برمجة بايثون · جدولة مهام / Python Programming · Job Scheduling
+**المطور مرتضى / Developer Mortada** — برمجة بايثون · جدولة مهام / Python Programming · Job Scheduling
 
 🔗 **المعاينة الحية / Live preview:** https://murtaza-omr.github.io/python-cron-studio/
 
@@ -46,4 +46,4 @@ A fully real in-browser cron expression analyzer, of the scheduling-tool kind co
 
 ---
 
-**المبرمج مرتضى / Programmer Mortada** · برمجة بايثون — أدوات حقيقية تعمل فعلياً / Python programming — real working tools.
+**المطور مرتضى / Developer Mortada** · برمجة بايثون — أدوات حقيقية تعمل فعلياً / Python programming — real working tools.
