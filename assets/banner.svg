@@ -8,7 +8,7 @@
 <circle r="9" fill="#fff"/></g>
 <text x="270" y="128" font-family="Segoe UI,Arial,sans-serif" font-size="54" font-weight="800" fill="#eef2ff">Python Cron Studio</text>
 <text x="272" y="182" font-family="Segoe UI,Arial,sans-serif" font-size="30" fill="#ffb020">استوديو Cron ببايثون · 30 2 * * 1-5</text>
-<text x="272" y="232" font-family="Segoe UI,Arial,sans-serif" font-size="24" fill="#a7b2d8">Real runs · collisions · APScheduler code — Programmer Mortada / المبرمج مرتضى</text>
+<text x="272" y="232" font-family="Segoe UI,Arial,sans-serif" font-size="24" fill="#a7b2d8">Real runs · collisions · APScheduler code — Developer Mortada / المطور مرتضى</text>
 <circle cx="1090" cy="86" r="42" fill="#e62117"><animate attributeName="cy" values="86;74;86" dur="3s" repeatCount="indefinite"/></circle>
 <circle cx="1074" cy="80" r="9" fill="#fff"/><circle cx="1106" cy="80" r="9" fill="#fff"/>
 <circle cx="1074" cy="82" r="4" fill="#141414"/><circle cx="1106" cy="82" r="4" fill="#141414"/>
